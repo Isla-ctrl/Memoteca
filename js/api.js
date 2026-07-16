@@ -17,6 +17,26 @@ const api = {
             alert('Erro ao buscar pensamentos')
             //uso do throw para parar o programa, assim evita bugs em cadeia e cria uma mensagem personalizada.
             throw error
+            
+        }
+    },
+
+    async salvarPensamento(pensamento) {
+        try {
+            const response = await fetch('http://localhost:3000/pensamentos', {
+                //método para explicitar ao computador que quero postar um pensamento
+                method: 'POST',
+                //headers é o cabeçalho fora do meu pacote de envio, ao definir o tipo do conteudo eu aviso a minha aplicação para ler o conteudo em formato json
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                //body é o corpo, possui os dados reais. porem é preciso formatar o objeto javascript para uma linha de texto corrido(é assim que servidores e computadores conversam, trafegando texto puro)
+                body: JSON.stringify(pensamento)
+            })
+            return await response.json()
+        }
+        catch {
+            alert('Erro ao buscar pensamento')
         }
     }
 }
