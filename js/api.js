@@ -13,7 +13,7 @@ const api = {
             return await response.json()
         }
         //captura qualquer exceção ou erro de rede ocorrido durante o bloco try, e devolve uma mensagem de erro na requisição
-        catch {
+        catch(error) {
             alert('Erro ao buscar pensamentos')
             //uso do throw para parar o programa, assim evita bugs em cadeia e cria uma mensagem personalizada.
             throw error
@@ -35,7 +35,7 @@ const api = {
             })
             return await response.json()
         }
-        catch {
+        catch(error) {
             alert('Erro ao salvar pensamento')
             throw error
         }
@@ -46,7 +46,7 @@ const api = {
             const response = await fetch(`http://localhost:3000/pensamentos/${id}`)
             return await response.json()
         }
-        catch {
+        catch(error) {
             alert('Erro ao buscar pensamento')
             throw error
         }
@@ -63,8 +63,20 @@ const api = {
             })
             return await response.json()
         }
-        catch {
+        catch(error) {
             alert('Erro ao editar pensamento')
+            throw error
+        }
+    },
+
+    async excluirPensamento(id) {
+        try {
+            const response = await fetch(`http://localhost:3000/pensamentos/${id}`, {
+                method: 'DELETE'
+            })
+        }
+        catch {
+            alert('Erro ao excluir pensamento')
             throw error
         }
     }

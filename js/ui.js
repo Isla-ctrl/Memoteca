@@ -15,6 +15,7 @@ const ui = {
 
     async renderizarPensamentos() {
         const listaPensamentos = document.getElementById('lista-pensamentos')
+        listaPensamentos.innerHTML = ''
 
         try {
             const pensamentos = await api.buscarPensamentos()
@@ -22,7 +23,6 @@ const ui = {
         }
         catch {
             alert('Erro ao renderizar pensamentos')
-            
         }
     },
 
@@ -51,12 +51,30 @@ const ui = {
 
         const iconeEditar = document.createElement('img')
         iconeEditar.src = 'assets/imagens/icone-editar.png'
-        iconeEditar.alt = 'Editar'
+        iconeEditar.alt = 'Editar pensamento'
         botaoEditar.append(iconeEditar)
+
+        const botaoExcluir = document.createElement('button')
+        botaoExcluir.classList.add('botao-excluir')
+        botaoExcluir.onclick = async () => {
+            try {
+                await api.excluirPensamento(pensamento.id)
+                ui.renderizarPensamentos()
+            }
+            catch(error) {
+                alert('Erro ao excluir pensamento')
+            }
+        }
+
+        const iconeExcluir = document.createElement('img')
+        iconeExcluir.src = 'assets/imagens/icone-excluir.png'
+        iconeExcluir.alt = 'Excluir pensamento'
+        botaoExcluir.append(iconeExcluir)
 
         const icones = document.createElement('div')
         iconeAspas.classList.add('icones')
         icones.append(botaoEditar)
+        icones.append(botaoExcluir)
 
         li.append(iconeAspas)
         li.append(pensamentoConteudo)
