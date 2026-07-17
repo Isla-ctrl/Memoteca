@@ -2,7 +2,14 @@ import api from './api.js'
 
 const ui = {
 
-    async limparFormulario() {
+    async prrencherFormulario(pensamentoId) {
+        const pensamento = await api.buscarPensamentoPorId(pensamentoId)
+        document.getElementById('pensamento-id').value = pensamento.id
+        document.getElementById('pensamento-conteudo').value = pensamento.conteudo
+        document.getElementById('pensamento-autoria').value = pensamento.autoria
+    },
+
+    limparFormulario() {
         document.getElementById('pensamento-form').reset()
     },
 
@@ -38,13 +45,25 @@ const ui = {
         pensamentoAutoria.textContent = pensamento.autoria
         pensamentoAutoria.classList.add('pensamento-autoria')
 
+        const botaoEditar = document.createElement('button')
+        botaoEditar.classList.add('botao-editar')
+        botaoEditar.onclick = () => ui.prrencherFormulario(pensamento.id)
+
+        const iconeEditar = document.createElement('img')
+        iconeEditar.src = 'assets/imagens/icone-editar.png'
+        iconeEditar.alt = 'Editar'
+        botaoEditar.append(iconeEditar)
+
+        const icones = document.createElement('div')
+        iconeAspas.classList.add('icones')
+        icones.append(botaoEditar)
+
         li.append(iconeAspas)
         li.append(pensamentoConteudo)
         li.append(pensamentoAutoria)
+        li.append(icones)
         listaPensamentos.append(li)
-    },
-
-
+    }
 }
 
 export default ui;
