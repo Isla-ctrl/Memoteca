@@ -1,3 +1,5 @@
+const URL_BASE = 'http://localhost:3000'
+
 // constante q amarzena um objeto literal. Agrupa funções e serviços de comunicação com o backend
 const api = { 
     // async define um método assincrono para a função, permitindo usar o await, garantindo que retorne a promise (como se falasse 'isso vai demorar, então não tenha pressa')
@@ -7,7 +9,7 @@ const api = {
             //requisição http assincrona para o endpoint descrito(do tipo GET) com o fetch
             //await trava o codigo ate o servidor responder, senão o computador seria mais rapido
             //quando o servidor repsonder, o resultado é guardado na variavel.
-            const response = await fetch('http://localhost:3000/pensamentos')
+            const response = await fetch(`${URL_BASE}/pensamentos`)
             // o método .json() converte a resposta http para um objeto/array javascript
             //o .json() entrega uma promise, e o await espera pela entrega, então o return entrega o resultado finalizado para quem chamou o método
             return await response.json()
@@ -23,7 +25,7 @@ const api = {
 
     async salvarPensamento(pensamento) {
         try {
-            const response = await fetch('http://localhost:3000/pensamentos', {
+            const response = await fetch(`${URL_BASE}/pensamentos`, {
                 //método para explicitar ao computador que quero postar um pensamento
                 method: 'POST',
                 //headers é o cabeçalho fora do meu pacote de envio, ao definir o tipo do conteudo eu aviso a minha aplicação para ler o conteudo em formato json
@@ -43,7 +45,7 @@ const api = {
 
     async buscarPensamentoPorId(id) {
         try {
-            const response = await fetch(`http://localhost:3000/pensamentos/${id}`)
+            const response = await fetch(`${URL_BASE}/pensamentos/${id}`)
             return await response.json()
         }
         catch(error) {
@@ -54,7 +56,7 @@ const api = {
 
     async editarPensamento(pensamento) {
         try {
-            const response = await fetch(`http://localhost:3000/pensamentos/${pensamento.id}`, {
+            const response = await fetch(`${URL_BASE}/pensamentos/${pensamento.id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json'
@@ -71,7 +73,7 @@ const api = {
 
     async excluirPensamento(id) {
         try {
-            const response = await fetch(`http://localhost:3000/pensamentos/${id}`, {
+            const response = await fetch(`${URL_BASE}/pensamentos/${id}`, {
                 method: 'DELETE'
             })
         }
